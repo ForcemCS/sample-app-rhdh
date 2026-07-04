@@ -15,10 +15,13 @@ export const options = {
 export default function () {
 
   const payload = JSON.stringify({
-      firstName: randomString(6),
-      lastName: randomString(6),
-      age: randomIntBetween(10, 50),
-      gender: 'MALE'
+    firstName: randomString(6),
+    lastName: randomString(6),
+    email: `${randomString(6)}@example.com`,
+    phoneNumber: `${randomIntBetween(100000000, 999999999)}`,
+    dateOfBirth: '1990-01-01',
+    gender: 'MALE',
+    address: randomString(10),
   });
 
   const params = {
@@ -27,7 +30,8 @@ export default function () {
     },
   };
 
-  const res = http.post(`${__ENV.PERSONS_URI}//api/v1`, payload, params);
+  // PERSONS_URI should point at the service root, e.g. http://localhost:8080
+  const res = http.post(`${__ENV.PERSONS_URI}/api`, payload, params);
 
   check(res, {
     'is status 200': (res) => res.status === 200,

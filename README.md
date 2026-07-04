@@ -6,7 +6,50 @@
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=piomin_sample-app-rhdh&metric=ncloc)](https://sonarcloud.io/dashboard?id=piomin_sample-app-rhdh)
 
 In this project I'm demonstrating you the most interesting features of [Backstage](https://backstage.io/) for generating app skeletons. \
-This skeleton was generated automatically from the following [template](https://github.com/piomin/backstage-templates/blob/master/templates/spring-boot-basic/template.yaml).
+This skeleton was originally generated from a Spring Boot [template](https://github.com/piomin/backstage-templates/blob/master/templates/spring-boot-basic/template.yaml) and has since been **ported to Go** — it now runs as a dependency-free `net/http` service.
+
+## Getting started
+
+The app is a small **Person CRUD REST API** backed by an in-memory store. It requires Go 1.24+.
+
+```shell
+# Run locally (listens on :8080, override with $PORT)
+go run .
+
+# Run the tests
+go test ./...
+
+# Build and run as a container
+docker build -t sample-app-rhdh .
+docker run --rm -p 8080:8080 sample-app-rhdh
+```
+
+### API
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api` | List all persons |
+| `GET` | `/api/{id}` | Get a person by id (`404` if missing) |
+| `POST` | `/api` | Create a person (server-assigned id) |
+| `PUT` | `/api` | Update a person |
+| `DELETE` | `/api/{id}` | Delete a person |
+| `GET` | `/actuator/health` | Health probe (`{"status":"UP"}`) |
+
+```shell
+curl -X POST localhost:8080/api \
+  -H 'Content-Type: application/json' \
+  -d '{"firstName":"Ada","lastName":"Lovelace","email":"ada@example.com","dateOfBirth":"1815-12-10","gender":"F"}'
+```
+
+### Project layout
+
+```
+main.go                              # server bootstrap + router wiring
+internal/domain/person.go            # Person model
+internal/repository/                 # in-memory PersonRepository (replaces H2/JPA)
+internal/handler/                    # HTTP handlers (replaces PersonController) + health
+loadtest/load-tests-add.js           # k6 load test
+```
 
 ## AI-assisted reviews with Claude
 

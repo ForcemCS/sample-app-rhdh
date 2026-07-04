@@ -19,9 +19,8 @@ metadata:
       title: 🚀 Develop App
       icon: launch
   tags:
-    - spring-boot
-    - java
-    - maven
+    - go
+    - golang
     - tekton
     - argocd
     - renovate

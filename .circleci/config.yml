@@ -3,22 +3,29 @@ version: 2.1
 jobs:
   build-and-test:
     docker:
-      - image: cimg/openjdk:21.0.11
+      - image: cimg/go:1.24
     steps:
       - checkout
       - restore_cache:
           keys:
-            - maven-deps-{{ checksum "pom.xml" }}
-            - maven-deps-
+            - go-mod-{{ checksum "go.mod" }}
+            - go-mod-
       - run:
-          name: Run Maven tests
-          command: mvn test
+          name: Download modules
+          command: go mod download
       - save_cache:
-          key: maven-deps-{{ checksum "pom.xml" }}
+          key: go-mod-{{ checksum "go.mod" }}
           paths:
-            - ~/.m2
-      - store_test_results:
-          path: target/surefire-reports
+            - /home/circleci/go/pkg/mod
+      - run:
+          name: Vet
+          command: go vet ./...
+      - run:
+          name: Run tests
+          command: go test -race -coverprofile=coverage.out ./...
+      - store_artifacts:
+          path: coverage.out
+          destination: coverage
 
 workflows:
   pipeline:

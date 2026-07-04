@@ -1,0 +1,17 @@
+# Compiled binaries
+/app
+/sample-app-rhdh
+*.exe
+
+# Test & coverage output
+coverage.out
+*.out
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Editor / OS cruft
+.idea/
+.vscode/
+.DS_Store
